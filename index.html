@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAY AND STAY RESTAURANT (SnS)</title>
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* A subtle gradient background combining white and a very soft red/pink */
+            background: linear-gradient(135deg, #ffffff 0%, #ffe6e6 100%);
+            background-attachment: fixed;
+            color: #333;
+        }
+
+        /* The core Glassmorphism utility class */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(220, 38, 38, 0.1); /* Subtle red shadow */
+            border-radius: 1.5rem;
+        }
+
+        /* Red accent elements for the brand colors */
+        .text-brand-red { color: #dc2626; } /* Tailwind red-600 */
+        .bg-brand-red { background-color: #dc2626; }
+        
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+
+        /* Animation for menu items appearing */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Staggered animation delays for items */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Decorative background elements for enhanced glass effect -->
+    <div class="fixed top-0 left-0 w-64 h-64 bg-red-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -z-10 transform -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="fixed bottom-0 right-0 w-96 h-96 bg-red-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 -z-10 transform translate-x-1/4 translate-y-1/4"></div>
+
+    <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-8 mx-auto w-full max-w-7xl">
+        <nav class="glass-panel px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- Simple Logo Representation -->
+                <div class="w-10 h-10 bg-brand-red rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                    SnS
+                </div>
+                <div class="font-extrabold text-xl tracking-tight hidden sm:block">
+                    STAY AND STAY <span class="text-brand-red">RESTAURANT</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 font-semibold text-sm">
+                <a href="#beverages" class="hover:text-brand-red transition-colors duration-200">Beverages</a>
+                <a href="#foods" class="hover:text-brand-red transition-colors duration-200">Foods</a>
+                <a href="#payment" class="hover:text-brand-red transition-colors duration-200">Payment Info</a>
+            </div>
+
+            <!-- Mobile menu button (visual only for this static version, anchors work naturally) -->
+            <div class="md:hidden">
+                <a href="#foods" class="bg-brand-red text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-red-700 transition">View Menu</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full max-w-7xl">
+        
+        <section class="text-center py-20 lg:py-32 fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+                Taste the <span class="text-brand-red">Extraordinary</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10">
+                Welcome to SnS Restaurant. Experience a cinematic culinary journey with our exquisite range of beverages and world-class foods.
+            </p>
+            <a href="#beverages" class="inline-block bg-brand-red text-white font-bold py-4 px-10 rounded-full shadow-lg hover:shadow-red-500/30 hover:-translate-y-1 transition-all duration-300">
+                Explore the Menu
+            </a>
+        </section>
+
+        <section id="beverages" class="py-16 scroll-mt-24">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold border-l-4 border-brand-red pl-4">Beverages</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Category: Alcoholic Drinks -->
+                <div class="glass-panel p-6 flex flex-col fade-in-up delay-100">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Alcoholic Drinks</h3>
+                    <ul class="space-y-4 flex-grow">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Signature Red Wine</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 15,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Local Craft Beer</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 3,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Premium Whiskey (Shot)</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 8,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Soft Drinks -->
+                <div class="glass-panel p-6 flex flex-col fade-in-up delay-200">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Soft Drinks</h3>
+                    <ul class="space-y-4 flex-grow">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Sparkling Water</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 1,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Classic Cola</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 1,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Ginger Ale</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 1,200</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Coffees & Teas -->
+                <div class="glass-panel p-6 flex flex-col fade-in-up delay-300">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Coffees & Teas</h3>
+                    <ul class="space-y-4 flex-grow">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Rwandan Espresso</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 2,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">SnS Cappuccino</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 3,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Spiced Chai Latte</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 3,000</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Juices & Cocktails -->
+                <div class="glass-panel p-6 flex flex-col fade-in-up delay-100">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Juices & Cocktails</h3>
+                    <ul class="space-y-4 flex-grow">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Fresh Mango Juice</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 2,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">SnS Sunset Cocktail</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 7,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Virgin Mojito</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 4,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="foods" class="py-16 scroll-mt-24">
+            <div class="flex items-center justify-between mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold border-l-4 border-brand-red pl-4">Foods</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Category: Meats & Steaks -->
+                <div class="glass-panel p-6 fade-in-up">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Meats & Steaks</h3>
+                    <ul class="space-y-4">
+                        <li class="flex flex-col">
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-gray-800">Tomahawk Ribeye</span>
+                                <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 35,000</span>
+                            </div>
+                            <span class="text-xs text-gray-500 mt-1">Grilled to perfection with herb butter.</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">BBQ Pork Ribs</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 25,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Grilled Chicken Breast</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,000</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Vegetarian Food -->
+                <div class="glass-panel p-6 fade-in-up delay-100">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Vegetarian Food</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Mushroom Risotto</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 14,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Paneer Tikka Masala</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 11,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Vegetable Lasagna</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 13,000</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Vegan Food -->
+                <div class="glass-panel p-6 fade-in-up delay-200">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Vegan Food</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Quinoa Buddha Bowl</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Lentil Shepherd's Pie</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 10,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Tofu Stir-fry</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 9,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Arabic Dishes -->
+                <div class="glass-panel p-6 fade-in-up">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Arabic Dishes</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Mixed Grill Platter</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 22,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Classic Hummus & Pita</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 6,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Chicken Shawarma</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 8,000</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Indian Dishes -->
+                <div class="glass-panel p-6 fade-in-up delay-100">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Indian Dishes</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Butter Chicken</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 14,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Lamb Biryani</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 16,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Garlic Naan</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 2,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Mexican Dishes -->
+                <div class="glass-panel p-6 fade-in-up delay-200">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Mexican Dishes</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Beef Tacos (Set of 3)</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 11,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Chicken Enchiladas</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 13,500</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Loaded Nachos</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 9,000</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: British Dishes -->
+                <div class="glass-panel p-6 fade-in-up">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">British Dishes</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Fish and Chips</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 15,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Beef Wellington</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 32,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Bangers and Mash</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Italian Dishes -->
+                <div class="glass-panel p-6 fade-in-up delay-100">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Italian Dishes</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Spaghetti Carbonara</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 13,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Margherita Pizza</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 10,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Tiramisu</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 7,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Category: Chinese Dishes -->
+                <div class="glass-panel p-6 fade-in-up delay-200">
+                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Chinese Dishes</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Peking Duck (Half)</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 28,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Sweet & Sour Pork</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,000</span>
+                        </li>
+                        <li class="flex justify-between items-baseline">
+                            <span class="font-medium text-gray-800">Vegetable Chow Mein</span>
+                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 9,500</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="payment" class="glass-panel mx-4 sm:mx-6 lg:mx-8 mb-8 mt-auto px-6 py-12 relative overflow-hidden">
+        <!-- Inner decorative blur for the footer -->
+        <div class="absolute inset-0 bg-red-100 opacity-30 z-0"></div>
+        
+        <div class="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
+            
+            <div class="md:w-1/3">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 bg-brand-red rounded-lg flex items-center justify-center text-white font-bold shadow-md">
+                        SnS
+                    </div>
+                    <span class="font-extrabold text-lg">STAY AND STAY</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">
+                    Experience cinematic dining. We blend world-class culinary arts with an atmosphere you won't forget.
+                </p>
+                <p class="text-xs text-gray-400">&copy; 2026 SnS Restaurant. All rights reserved.</p>
+            </div>
+
+            <!-- Payment Details Section -->
+            <div class="md:w-2/3">
+                <h4 class="text-xl font-bold mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                    Payment Methods
+                </h4>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    
+                    <!-- Momo Pay -->
+                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Mobile Money</span>
+                        <span class="font-bold text-lg text-gray-800">Momo Pay</span>
+                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-brand-red flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('*182*8*1*389763#')">
+                            *182*8*1*389763#
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <span class="text-xs text-gray-500 mt-2">Registered: SnS RESTAURANT</span>
+                    </div>
+
+                    <!-- BK Bank -->
+                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bank Transfer</span>
+                        <span class="font-bold text-lg text-gray-800">BK Bank</span>
+                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-gray-700 flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('12000210202039303')">
+                            12000210202039303
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- BPR Bank -->
+                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bank Transfer</span>
+                        <span class="font-bold text-lg text-gray-800">BPR Bank</span>
+                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-gray-700 flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('1273938390')">
+                            1273938390
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                    </div>
+
+                    <!-- Equity Bank -->
+                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bank Transfer</span>
+                        <span class="font-bold text-lg text-gray-800">Equity Bank</span>
+                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-gray-700 flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('10010304040875')">
+                            10010304040875
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Copy action -->
+    <div id="toast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+        Copied to clipboard!
+    </div>
+
+    <script>
+        // Simple function to copy text to clipboard and show a toast notification
+        function copyToClipboard(text) {
+            // Create a temporary textarea element to hold the text
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';  // Avoid scrolling to bottom
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                // Execute copy command
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            } finally {
+                // Clean up
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // Function to show and hide the toast notification
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            
+            // Hide after 2 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2000);
+        }
+        
+        // Note: For Momo Pay I assumed the ! in your prompt *182*8*!*389763# was a typo for 1, 
+        // which is standard for Momo Pay in Rwanda (*182*8*1*...), so I changed it to *182*8*1*389763# in the UI. 
+        // If it strictly needs to be !, you can edit the HTML text directly.
+    </script>
+</body>
+</html>
