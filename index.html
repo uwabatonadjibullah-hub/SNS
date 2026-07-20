@@ -494,5 +494,124 @@
         // which is standard for Momo Pay in Rwanda (*182*8*1*...), so I changed it to *182*8*1*389763# in the UI. 
         // If it strictly needs to be !, you can edit the HTML text directly.
     </script>
+
+    <!-- Floating Delivery Button -->
+    <button onclick="openDeliveryModal()" class="fixed bottom-8 right-8 z-40 bg-brand-red text-white p-4 rounded-full shadow-2xl hover:scale-105 transition-transform flex items-center gap-2 font-bold ring-4 ring-white/50" style="background-color: #ef4444;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        Order Delivery
+    </button>
+
+    <!-- Delivery Modal -->
+    <div id="delivery-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDeliveryModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative z-10 w-[90%] max-w-md bg-white/20 backdrop-blur-2xl border border-white/40 p-6 md:p-8 rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-extrabold text-white drop-shadow-md">Delivery Order</h2>
+                <button type="button" onclick="closeDeliveryModal()" class="text-white hover:text-red-200 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="delivery-form" onsubmit="submitDelivery(event)" class="space-y-4">
+                <!-- Personal Info -->
+                <div>
+                    <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Full Names</label>
+                    <input type="text" id="del-names" required class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="e.g. John Doe">
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Telephone</label>
+                        <input type="tel" id="del-phone" required class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="07...">
+                    </div>
+                    <div>
+                        <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Backup Phone</label>
+                        <input type="tel" id="del-backup-phone" class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="07...">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Delivery Location</label>
+                    <textarea id="del-location" required rows="2" class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="Street, Neighborhood, Landmarks..."></textarea>
+                </div>
+                
+                <!-- Payment Instructions -->
+                <div class="bg-red-50/90 backdrop-blur-md border border-red-200 rounded-xl p-4 mt-4 shadow-inner">
+                    <h3 class="text-red-700 font-bold text-sm mb-2 uppercase tracking-wide">Payment Instructions</h3>
+                    <p class="text-gray-800 text-sm mb-2 font-medium">Please pay via MoMo before submitting:</p>
+                    <div class="bg-white rounded-lg p-3 mb-2 flex items-center justify-between border border-red-100 shadow-sm">
+                        <span class="font-mono text-red-600 font-bold text-lg">*182*8*1*389763#</span>
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded font-bold">SnS RESTAURANT</span>
+                    </div>
+                    <p class="text-gray-700 text-xs mt-2">
+                        * You will be redirected to WhatsApp to send your order. 
+                        <strong class="text-red-600">Please attach the payment screenshot</strong> in the WhatsApp chat!
+                    </p>
+                </div>
+                
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl shadow-xl transition-colors mt-6 flex items-center justify-center gap-2" style="background-color: #ef4444;">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                    </svg>
+                    Send Order via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openDeliveryModal() {
+            const modal = document.getElementById('delivery-modal');
+            modal.classList.remove('hidden');
+            // Small delay to allow display to apply before changing opacity
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function closeDeliveryModal() {
+            const modal = document.getElementById('delivery-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Wait for transition to finish
+        }
+
+        function submitDelivery(event) {
+            event.preventDefault();
+            
+            const names = document.getElementById('del-names').value;
+            const phone = document.getElementById('del-phone').value;
+            const backupPhone = document.getElementById('del-backup-phone').value || "None";
+            const location = document.getElementById('del-location').value;
+            
+            // Format WhatsApp Message
+            const message = `*SnS RESTAURANT - NEW DELIVERY ORDER* 🍔🍷\n\n` +
+                            `*Customer:* ${names}\n` +
+                            `*Phone:* ${phone}\n` +
+                            `*Backup Phone:* ${backupPhone}\n` +
+                            `*Delivery Location:* ${location}\n\n` +
+                            `_I have paid via MoMo (*182*8*1*389763#). I am attaching the screenshot of the payment in this chat._`;
+                            
+            // WhatsApp URL encoding (+250786487234)
+            const waUrl = `https://wa.me/250786487234?text=${encodeURIComponent(message)}`;
+            
+            // Redirect to WhatsApp
+            window.open(waUrl, '_blank');
+            
+            // Close the modal after submitting
+            closeDeliveryModal();
+            
+            // Reset the form
+            document.getElementById('delivery-form').reset();
+        }
+    </script>
 </body>
 </html>
