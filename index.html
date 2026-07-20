@@ -3,574 +3,513 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STAY AND STAY RESTAURANT (SnS)</title>
-    <!-- Tailwind CSS for rapid styling -->
+    <title>SnS Restaurant | Stay and Stay</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts for a modern look -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     <style>
+        /* Base styles and cinematic background */
         body {
             font-family: 'Inter', sans-serif;
-            /* A subtle gradient background combining white and a very soft red/pink */
-            background: linear-gradient(135deg, #ffffff 0%, #ffe6e6 100%);
+            background-color: #0f0505;
+            color: #ffffff;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(220, 38, 38, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.05), transparent 25%);
             background-attachment: fixed;
-            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* The core Glassmorphism utility class */
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Glassmorphism utilities */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 8px 32px 0 rgba(220, 38, 38, 0.1); /* Subtle red shadow */
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 1.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
         }
 
-        /* Red accent elements for the brand colors */
-        .text-brand-red { color: #dc2626; } /* Tailwind red-600 */
-        .bg-brand-red { background-color: #dc2626; }
-        
-        /* Smooth scrolling for anchor links */
-        html { scroll-behavior: smooth; }
-
-        /* Animation for menu items appearing */
-        .fade-in-up {
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
-            transform: translateY(20px);
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            transition: transform 0.3s ease, background 0.3s ease;
         }
 
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
-        
-        /* Staggered animation delays for items */
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #fca5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a0b0b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ef4444;
+            border-radius: 4px;
+        }
+
+        /* Cart Animation */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: pop 0.3s ease-in-out;
+        }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+<body class="antialiased selection:bg-red-500 selection:text-white pb-24">
 
-    <!-- Decorative background elements for enhanced glass effect -->
-    <div class="fixed top-0 left-0 w-64 h-64 bg-red-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -z-10 transform -translate-x-1/2 -translate-y-1/2"></div>
-    <div class="fixed bottom-0 right-0 w-96 h-96 bg-red-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 -z-10 transform translate-x-1/4 translate-y-1/4"></div>
-
-    <header class="sticky top-4 z-50 px-4 sm:px-6 lg:px-8 mx-auto w-full max-w-7xl">
-        <nav class="glass-panel px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <!-- Simple Logo Representation -->
-                <div class="w-10 h-10 bg-brand-red rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                    SnS
-                </div>
-                <div class="font-extrabold text-xl tracking-tight hidden sm:block">
-                    STAY AND STAY <span class="text-brand-red">RESTAURANT</span>
-                </div>
+    <!-- Hero Section -->
+    <header class="relative w-full py-24 flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Decorative cinematic background glow -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-600/20 blur-[120px] rounded-full mix-blend-screen pointer-events-none"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto glass-panel py-12 px-8 sm:px-16 mt-10">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-200 text-sm font-semibold tracking-widest uppercase">
+                Welcome to
             </div>
-            
-            <div class="hidden md:flex space-x-8 font-semibold text-sm">
-                <a href="#beverages" class="hover:text-brand-red transition-colors duration-200">Beverages</a>
-                <a href="#foods" class="hover:text-brand-red transition-colors duration-200">Foods</a>
-                <a href="#payment" class="hover:text-brand-red transition-colors duration-200">Payment Info</a>
-            </div>
-
-            <!-- Mobile menu button (visual only for this static version, anchors work naturally) -->
-            <div class="md:hidden">
-                <a href="#foods" class="bg-brand-red text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-red-700 transition">View Menu</a>
-            </div>
-        </nav>
+            <h1 class="text-5xl sm:text-7xl font-bold mb-6 text-gradient drop-shadow-lg">SnS Restaurant</h1>
+            <p class="text-xl text-gray-300 font-light tracking-wide serif-font">Stay and Stay</p>
+            <p class="mt-6 text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                A modern cinematic dining experience offering a world-class selection of beverages and international cuisines, carefully crafted for your indulgence.
+            </p>
+        </div>
     </header>
 
-    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full max-w-7xl">
-        
-        <section class="text-center py-20 lg:py-32 fade-in-up">
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-                Taste the <span class="text-brand-red">Extraordinary</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10">
-                Welcome to SnS Restaurant. Experience a cinematic culinary journey with our exquisite range of beverages and world-class foods.
-            </p>
-            <a href="#beverages" class="inline-block bg-brand-red text-white font-bold py-4 px-10 rounded-full shadow-lg hover:shadow-red-500/30 hover:-translate-y-1 transition-all duration-300">
-                Explore the Menu
-            </a>
-        </section>
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
 
-        <section id="beverages" class="py-16 scroll-mt-24">
-            <div class="flex items-center justify-between mb-10">
-                <h2 class="text-3xl md:text-4xl font-bold border-l-4 border-brand-red pl-4">Beverages</h2>
+        <!-- Beverages Section -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">Beverages</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto rounded-full shadow-[0_0_10px_rgba(220,38,38,0.8)]"></div>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- Category: Alcoholic Drinks -->
-                <div class="glass-panel p-6 flex flex-col fade-in-up delay-100">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Alcoholic Drinks</h3>
-                    <ul class="space-y-4 flex-grow">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Signature Red Wine</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 15,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Local Craft Beer</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 3,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Premium Whiskey (Shot)</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 8,500</span>
-                        </li>
-                    </ul>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Alcoholic Drinks -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-2xl font-semibold text-red-400 mb-6 border-b border-white/10 pb-2">Alcoholic Drinks</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center group"><span class="text-lg">Signature Red Wine</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$12.00</span><button onclick="addToCart('Signature Red Wine', 12.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Premium Whiskey</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$15.00</span><button onclick="addToCart('Premium Whiskey', 15.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Craft Beer (Local)</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$6.00</span><button onclick="addToCart('Craft Beer (Local)', 6.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Classic Martini</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$10.00</span><button onclick="addToCart('Classic Martini', 10.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                    </div>
                 </div>
 
-                <!-- Category: Soft Drinks -->
-                <div class="glass-panel p-6 flex flex-col fade-in-up delay-200">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Soft Drinks</h3>
-                    <ul class="space-y-4 flex-grow">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Sparkling Water</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 1,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Classic Cola</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 1,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Ginger Ale</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 1,200</span>
-                        </li>
-                    </ul>
+                <!-- Soft Drinks -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-2xl font-semibold text-red-400 mb-6 border-b border-white/10 pb-2">Soft Drinks</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center group"><span class="text-lg">Coca Cola / Sprite</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$3.00</span><button onclick="addToCart('Coca Cola / Sprite', 3.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Ginger Ale</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$3.50</span><button onclick="addToCart('Ginger Ale', 3.50)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Sparkling Water</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$4.00</span><button onclick="addToCart('Sparkling Water', 4.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Tonic Water</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$3.00</span><button onclick="addToCart('Tonic Water', 3.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                    </div>
                 </div>
 
-                <!-- Category: Coffees & Teas -->
-                <div class="glass-panel p-6 flex flex-col fade-in-up delay-300">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Coffees & Teas</h3>
-                    <ul class="space-y-4 flex-grow">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Rwandan Espresso</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 2,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">SnS Cappuccino</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 3,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Spiced Chai Latte</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 3,000</span>
-                        </li>
-                    </ul>
+                <!-- Coffees and Teas -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-2xl font-semibold text-red-400 mb-6 border-b border-white/10 pb-2">Coffees & Teas</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center group"><span class="text-lg">Espresso / Americano</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$4.00</span><button onclick="addToCart('Espresso / Americano', 4.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Cappuccino / Latte</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$5.00</span><button onclick="addToCart('Cappuccino / Latte', 5.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Earl Grey Tea</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$4.00</span><button onclick="addToCart('Earl Grey Tea', 4.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Green / Chamomile Tea</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$4.00</span><button onclick="addToCart('Green / Chamomile Tea', 4.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                    </div>
                 </div>
 
-                <!-- Category: Juices & Cocktails -->
-                <div class="glass-panel p-6 flex flex-col fade-in-up delay-100">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Juices & Cocktails</h3>
-                    <ul class="space-y-4 flex-grow">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Fresh Mango Juice</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 2,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">SnS Sunset Cocktail</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 7,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Virgin Mojito</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 4,500</span>
-                        </li>
-                    </ul>
+                <!-- Juices and Cocktails -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-2xl font-semibold text-red-400 mb-6 border-b border-white/10 pb-2">Juices & Cocktails</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center group"><span class="text-lg">Fresh Orange Juice</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$6.00</span><button onclick="addToCart('Fresh Orange Juice', 6.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Mango Passion Mix</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$7.00</span><button onclick="addToCart('Mango Passion Mix', 7.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">SnS Sunrise Cocktail</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$14.00</span><button onclick="addToCart('SnS Sunrise Cocktail', 14.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                        <div class="flex justify-between items-center group"><span class="text-lg">Mojito / Margarita</span><div class="flex items-center gap-3"><span class="font-bold text-red-300">$12.00</span><button onclick="addToCart('Mojito / Margarita', 12.00)" class="w-7 h-7 rounded-full bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-50 group-hover:opacity-100 shadow-lg">+</button></div></div>
+                    </div>
                 </div>
-
             </div>
         </section>
 
-        <section id="foods" class="py-16 scroll-mt-24">
-            <div class="flex items-center justify-between mb-10">
-                <h2 class="text-3xl md:text-4xl font-bold border-l-4 border-brand-red pl-4">Foods</h2>
+        <!-- Foods Section -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">Foods</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto rounded-full shadow-[0_0_10px_rgba(220,38,38,0.8)]"></div>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- Category: Meats & Steaks -->
-                <div class="glass-panel p-6 fade-in-up">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Meats & Steaks</h3>
-                    <ul class="space-y-4">
-                        <li class="flex flex-col">
-                            <div class="flex justify-between items-baseline">
-                                <span class="font-bold text-gray-800">Tomahawk Ribeye</span>
-                                <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 35,000</span>
-                            </div>
-                            <span class="text-xs text-gray-500 mt-1">Grilled to perfection with herb butter.</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">BBQ Pork Ribs</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 25,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Grilled Chicken Breast</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,000</span>
-                        </li>
+                <!-- Meats & Steaks -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Meats & Steaks</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Premium Ribeye (300g)</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$35.00</span><button onclick="addToCart('Premium Ribeye (300g)', 35.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>T-Bone Steak</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$32.00</span><button onclick="addToCart('T-Bone Steak', 32.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Grilled Lamb Chops</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$28.00</span><button onclick="addToCart('Grilled Lamb Chops', 28.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>BBQ Pork Ribs</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$25.00</span><button onclick="addToCart('BBQ Pork Ribs', 25.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: Vegetarian Food -->
-                <div class="glass-panel p-6 fade-in-up delay-100">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Vegetarian Food</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Mushroom Risotto</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 14,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Paneer Tikka Masala</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 11,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Vegetable Lasagna</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 13,000</span>
-                        </li>
+                <!-- Vegetarian Food -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Vegetarian Food</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Mushroom Risotto</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$18.00</span><button onclick="addToCart('Mushroom Risotto', 18.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Spinach Ricotta Ravioli</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$16.00</span><button onclick="addToCart('Spinach Ricotta Ravioli', 16.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Grilled Halloumi Salad</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$14.00</span><button onclick="addToCart('Grilled Halloumi Salad', 14.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Gourmet Veggie Burger</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$15.00</span><button onclick="addToCart('Gourmet Veggie Burger', 15.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: Vegan Food -->
-                <div class="glass-panel p-6 fade-in-up delay-200">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Vegan Food</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Quinoa Buddha Bowl</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Lentil Shepherd's Pie</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 10,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Tofu Stir-fry</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 9,500</span>
-                        </li>
+                <!-- Vegan Food -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Vegan Food</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Tofu & Broccoli Stir-fry</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$16.00</span><button onclick="addToCart('Tofu & Broccoli Stir-fry', 16.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Vegan Buddha Bowl</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$15.00</span><button onclick="addToCart('Vegan Buddha Bowl', 15.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Roasted Cauliflower Steak</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$17.00</span><button onclick="addToCart('Roasted Cauliflower Steak', 17.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Lentil Shepherd's Pie</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$18.00</span><button onclick="addToCart('Lentil Shepherd\'s Pie', 18.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: Arabic Dishes -->
-                <div class="glass-panel p-6 fade-in-up">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Arabic Dishes</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Mixed Grill Platter</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 22,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Classic Hummus & Pita</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 6,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Chicken Shawarma</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 8,000</span>
-                        </li>
+                <!-- Arabic Dishes -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Arabic Dishes</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Classic Hummus Platter</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$12.00</span><button onclick="addToCart('Classic Hummus Platter', 12.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Chicken Shawarma Plate</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$16.00</span><button onclick="addToCart('Chicken Shawarma Plate', 16.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Lamb Kabsa</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$22.00</span><button onclick="addToCart('Lamb Kabsa', 22.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Falafel Wrap</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$10.00</span><button onclick="addToCart('Falafel Wrap', 10.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: Indian Dishes -->
-                <div class="glass-panel p-6 fade-in-up delay-100">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Indian Dishes</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Butter Chicken</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 14,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Lamb Biryani</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 16,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Garlic Naan</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 2,500</span>
-                        </li>
+                <!-- Indian Dishes -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Indian Dishes</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Chicken Tikka Masala</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$18.00</span><button onclick="addToCart('Chicken Tikka Masala', 18.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Lamb Rogan Josh</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$20.00</span><button onclick="addToCart('Lamb Rogan Josh', 20.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Palak Paneer</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$15.00</span><button onclick="addToCart('Palak Paneer', 15.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Garlic Naan Bread</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$4.00</span><button onclick="addToCart('Garlic Naan Bread', 4.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: Mexican Dishes -->
-                <div class="glass-panel p-6 fade-in-up delay-200">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Mexican Dishes</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Beef Tacos (Set of 3)</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 11,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Chicken Enchiladas</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 13,500</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Loaded Nachos</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 9,000</span>
-                        </li>
+                <!-- Mexican Dishes -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Mexican Dishes</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Sizzling Beef Fajitas</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$18.00</span><button onclick="addToCart('Sizzling Beef Fajitas', 18.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Authentic Street Tacos</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$14.00</span><button onclick="addToCart('Authentic Street Tacos', 14.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Chicken Quesadilla</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$15.00</span><button onclick="addToCart('Chicken Quesadilla', 15.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Nachos Supreme</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$12.00</span><button onclick="addToCart('Nachos Supreme', 12.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: British Dishes -->
-                <div class="glass-panel p-6 fade-in-up">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">British Dishes</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Fish and Chips</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 15,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Beef Wellington</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 32,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Bangers and Mash</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,500</span>
-                        </li>
+                <!-- British Dishes -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">British Dishes</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Classic Fish & Chips</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$18.00</span><button onclick="addToCart('Classic Fish & Chips', 18.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Beef Wellington</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$35.00</span><button onclick="addToCart('Beef Wellington', 35.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Bangers & Mash</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$16.00</span><button onclick="addToCart('Bangers & Mash', 16.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Sunday Roast (Beef)</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$24.00</span><button onclick="addToCart('Sunday Roast (Beef)', 24.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: Italian Dishes -->
-                <div class="glass-panel p-6 fade-in-up delay-100">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Italian Dishes</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Spaghetti Carbonara</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 13,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Margherita Pizza</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 10,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Tiramisu</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 7,500</span>
-                        </li>
+                <!-- Italian Dishes -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Italian Dishes</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Spaghetti Carbonara</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$16.00</span><button onclick="addToCart('Spaghetti Carbonara', 16.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Margherita Wood-fired Pizza</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$14.00</span><button onclick="addToCart('Margherita Wood-fired Pizza', 14.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Lasagna al Forno</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$18.00</span><button onclick="addToCart('Lasagna al Forno', 18.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Seafood Linguine</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$22.00</span><button onclick="addToCart('Seafood Linguine', 22.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
 
-                <!-- Category: Chinese Dishes -->
-                <div class="glass-panel p-6 fade-in-up delay-200">
-                    <h3 class="text-xl font-bold mb-4 text-brand-red border-b border-gray-200 pb-2">Chinese Dishes</h3>
-                    <ul class="space-y-4">
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Peking Duck (Half)</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 28,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Sweet & Sour Pork</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 12,000</span>
-                        </li>
-                        <li class="flex justify-between items-baseline">
-                            <span class="font-medium text-gray-800">Vegetable Chow Mein</span>
-                            <span class="text-sm font-bold bg-white/50 px-2 py-1 rounded">RWF 9,500</span>
-                        </li>
+                <!-- Chinese Dishes -->
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Chinese Dishes</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Kung Pao Chicken</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$16.00</span><button onclick="addToCart('Kung Pao Chicken', 16.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Peking Duck (Half)</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$28.00</span><button onclick="addToCart('Peking Duck (Half)', 28.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center border-b border-white/5 pb-2 group"><span>Dim Sum Basket</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$18.00</span><button onclick="addToCart('Dim Sum Basket', 18.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
+                        <li class="flex justify-between items-center pb-1 group"><span>Sweet & Sour Pork</span><div class="flex items-center gap-2"><span class="text-red-400 font-bold">$15.00</span><button onclick="addToCart('Sweet & Sour Pork', 15.00)" class="w-6 h-6 rounded bg-red-600/20 text-red-400 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all opacity-100 sm:opacity-0 group-hover:opacity-100">+</button></div></li>
                     </ul>
                 </div>
-
             </div>
         </section>
-
     </main>
 
+    <!-- Footer Section -->
     <footer id="payment" class="glass-panel mx-4 sm:mx-6 lg:mx-8 mb-8 mt-auto px-6 py-12 relative overflow-hidden">
-        <!-- Inner decorative blur for the footer -->
-        <div class="absolute inset-0 bg-red-100 opacity-30 z-0"></div>
+        <div class="absolute inset-0 bg-red-100 opacity-10 z-0"></div>
         
         <div class="relative z-10 w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
-            
             <div class="md:w-1/3">
                 <div class="flex items-center gap-2 mb-4">
-                    <div class="w-8 h-8 bg-brand-red rounded-lg flex items-center justify-center text-white font-bold shadow-md">
+                    <div class="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center text-white font-bold shadow-[0_0_15px_rgba(220,38,38,0.5)]">
                         SnS
                     </div>
-                    <span class="font-extrabold text-lg">STAY AND STAY</span>
+                    <span class="font-extrabold text-xl tracking-wider">STAY AND STAY</span>
                 </div>
-                <p class="text-sm text-gray-600 mb-4">
+                <p class="text-sm text-gray-300 mb-4">
                     Experience cinematic dining. We blend world-class culinary arts with an atmosphere you won't forget.
                 </p>
-                <p class="text-xs text-gray-400">&copy; 2026 SnS Restaurant. All rights reserved.</p>
+                <p class="text-xs text-gray-500 mb-6">&copy; 2026 SnS Restaurant. All rights reserved.</p>
+                
+                <div class="mt-2">
+                    <p class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2">Scan to visit our website</p>
+                    <div class="bg-white p-2 rounded-xl inline-block shadow-sm">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://snsrestaurant.netlify.app/" alt="QR Code for SnS Restaurant" class="w-24 h-24 rounded-lg">
+                    </div>
+                </div>
             </div>
 
             <!-- Payment Details Section -->
             <div class="md:w-2/3">
-                <h4 class="text-xl font-bold mb-6 flex items-center gap-2">
-                    <svg class="w-6 h-6 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                    Payment Methods
-                </h4>
+                <h3 class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-2">Payment Methods</h3>
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    
-                    <!-- Momo Pay -->
-                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
-                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Mobile Money</span>
-                        <span class="font-bold text-lg text-gray-800">Momo Pay</span>
-                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-brand-red flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('*182*8*1*389763#')">
-                            *182*8*1*389763#
-                            <svg class="w-4 h-4 text-gray-400 group-hover:text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        </div>
-                        <span class="text-xs text-gray-500 mt-2">Registered: SnS RESTAURANT</span>
+                    <!-- Mobile Money -->
+                    <div class="bg-black/40 border border-white/10 rounded-xl p-4 flex flex-col justify-center shadow-inner">
+                        <div class="text-xs text-red-400 font-bold uppercase tracking-wider mb-1">Momo Pay</div>
+                        <div class="font-mono text-xl text-white font-bold tracking-tight">*182*8*1*389763#</div>
+                        <div class="text-xs text-gray-400 mt-1">Registered: <span class="text-white font-semibold">SnS RESTAURANT</span></div>
                     </div>
 
-                    <!-- BK Bank -->
-                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
-                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bank Transfer</span>
-                        <span class="font-bold text-lg text-gray-800">BK Bank</span>
-                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-gray-700 flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('12000210202039303')">
-                            12000210202039303
-                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <!-- Bank Accounts -->
+                    <div class="bg-black/40 border border-white/10 rounded-xl p-4 shadow-inner space-y-3">
+                        <div>
+                            <div class="text-[10px] text-gray-400 font-bold uppercase">BK Bank Account</div>
+                            <div class="font-mono text-sm text-white font-semibold">12000210202039303</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-gray-400 font-bold uppercase">BPR Bank Account</div>
+                            <div class="font-mono text-sm text-white font-semibold">1273938390</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-gray-400 font-bold uppercase">Equity Bank Account</div>
+                            <div class="font-mono text-sm text-white font-semibold">10010304040875</div>
                         </div>
                     </div>
-
-                    <!-- BPR Bank -->
-                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
-                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bank Transfer</span>
-                        <span class="font-bold text-lg text-gray-800">BPR Bank</span>
-                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-gray-700 flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('1273938390')">
-                            1273938390
-                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        </div>
-                    </div>
-
-                    <!-- Equity Bank -->
-                    <div class="bg-white/60 p-4 rounded-xl border border-white/50 shadow-sm flex flex-col justify-center hover:bg-white/80 transition-colors">
-                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Bank Transfer</span>
-                        <span class="font-bold text-lg text-gray-800">Equity Bank</span>
-                        <div class="mt-2 font-mono bg-gray-100 px-3 py-1.5 rounded text-gray-700 flex justify-between items-center group cursor-pointer" onclick="copyToClipboard('10010304040875')">
-                            10010304040875
-                            <svg class="w-4 h-4 text-gray-400 group-hover:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Toast Notification for Copy action -->
-    <div id="toast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-xl opacity-0 transition-opacity duration-300 pointer-events-none z-50">
-        Copied to clipboard!
-    </div>
-
-    <script>
-        // Simple function to copy text to clipboard and show a toast notification
-        function copyToClipboard(text) {
-            // Create a temporary textarea element to hold the text
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';  // Avoid scrolling to bottom
-            document.body.appendChild(textarea);
-            textarea.select();
-
-            try {
-                // Execute copy command
-                document.execCommand('copy');
-                showToast();
-            } catch (err) {
-                console.error('Failed to copy text: ', err);
-            } finally {
-                // Clean up
-                document.body.removeChild(textarea);
-            }
-        }
-
-        // Function to show and hide the toast notification
-        function showToast() {
-            const toast = document.getElementById('toast');
-            toast.style.opacity = '1';
-            
-            // Hide after 2 seconds
-            setTimeout(() => {
-                toast.style.opacity = '0';
-            }, 2000);
-        }
-        
-        // Note: For Momo Pay I assumed the ! in your prompt *182*8*!*389763# was a typo for 1, 
-        // which is standard for Momo Pay in Rwanda (*182*8*1*...), so I changed it to *182*8*1*389763# in the UI. 
-        // If it strictly needs to be !, you can edit the HTML text directly.
-    </script>
-
-    <!-- Floating Delivery Button -->
-    <button onclick="openDeliveryModal()" class="fixed bottom-8 right-8 z-40 bg-brand-red text-white p-4 rounded-full shadow-2xl hover:scale-105 transition-transform flex items-center gap-2 font-bold ring-4 ring-white/50" style="background-color: #ef4444;">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        Order Delivery
+    <!-- Floating Cart Button (Hidden until items added) -->
+    <button id="floating-cart-btn" onclick="openDeliveryModal()" class="fixed bottom-8 right-8 z-40 bg-red-600 text-white p-4 rounded-full shadow-[0_0_20px_rgba(220,38,38,0.6)] hover:scale-105 hover:bg-red-500 transition-all duration-300 flex items-center gap-3 font-bold ring-2 ring-white/20 translate-y-32 opacity-0 pointer-events-none">
+        <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="cart-badge" class="absolute -top-2 -right-2 bg-white text-red-600 text-[10px] rounded-full h-5 w-5 flex items-center justify-center font-black">0</span>
+        </div>
+        <span id="floating-cart-total" class="hidden sm:inline">Checkout</span>
     </button>
 
-    <!-- Delivery Modal -->
+    <!-- Delivery & Cart Modal -->
     <div id="delivery-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center">
-        <!-- Backdrop -->
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDeliveryModal()"></div>
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDeliveryModal()"></div>
         
-        <!-- Modal Content -->
-        <div class="relative z-10 w-[90%] max-w-md bg-white/20 backdrop-blur-2xl border border-white/40 p-6 md:p-8 rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="relative z-10 w-[95%] max-w-lg bg-[#1a0b0b]/95 backdrop-blur-2xl border border-red-500/30 p-6 md:p-8 rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
             <div class="flex justify-between items-center mb-6">
-                <h2 class="text-2xl font-extrabold text-white drop-shadow-md">Delivery Order</h2>
-                <button type="button" onclick="closeDeliveryModal()" class="text-white hover:text-red-200 transition-colors">
+                <h2 class="text-2xl font-bold text-white drop-shadow-md">Your Order</h2>
+                <button type="button" onclick="closeDeliveryModal()" class="text-gray-400 hover:text-white transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
             
-            <form id="delivery-form" onsubmit="submitDelivery(event)" class="space-y-4">
-                <!-- Personal Info -->
-                <div>
-                    <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Full Names</label>
-                    <input type="text" id="del-names" required class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="e.g. John Doe">
+            <!-- Cart Items Section -->
+            <div id="empty-cart-msg" class="text-center py-8 text-gray-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <p>Your cart is empty.</p>
+                <button onclick="closeDeliveryModal()" class="mt-4 text-red-400 underline text-sm hover:text-red-300">Browse Menu</button>
+            </div>
+
+            <div id="checkout-form-container" class="hidden">
+                <div id="cart-items" class="mb-4 max-h-48 overflow-y-auto pr-2 space-y-2 border-b border-white/10 pb-4">
+                    <!-- Cart items injected here via JS -->
                 </div>
                 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-gray-300 font-semibold">Total Amount:</span>
+                    <span id="modal-cart-total" class="text-2xl font-bold text-red-400">$0.00</span>
+                </div>
+
+                <form id="delivery-form" onsubmit="submitDelivery(event)" class="space-y-4">
+                    <!-- Personal Info -->
                     <div>
-                        <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Telephone</label>
-                        <input type="tel" id="del-phone" required class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="07...">
+                        <label class="block text-gray-300 text-sm font-semibold mb-1">Full Names</label>
+                        <input type="text" id="del-names" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="e.g. John Doe">
                     </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-300 text-sm font-semibold mb-1">Telephone</label>
+                            <input type="tel" id="del-phone" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="07...">
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 text-sm font-semibold mb-1">Backup Phone</label>
+                            <input type="tel" id="del-backup-phone" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="07...">
+                        </div>
+                    </div>
+                    
                     <div>
-                        <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Backup Phone</label>
-                        <input type="tel" id="del-backup-phone" class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="07...">
+                        <label class="block text-gray-300 text-sm font-semibold mb-1">Delivery Location</label>
+                        <textarea id="del-location" required rows="2" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="Street, Neighborhood, Landmarks..."></textarea>
                     </div>
-                </div>
-                
-                <div>
-                    <label class="block text-white text-sm font-semibold mb-1 drop-shadow-md">Delivery Location</label>
-                    <textarea id="del-location" required rows="2" class="w-full bg-white/50 border border-white/50 rounded-xl px-4 py-2 text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 font-medium" placeholder="Street, Neighborhood, Landmarks..."></textarea>
-                </div>
-                
-                <!-- Payment Instructions -->
-                <div class="bg-red-50/90 backdrop-blur-md border border-red-200 rounded-xl p-4 mt-4 shadow-inner">
-                    <h3 class="text-red-700 font-bold text-sm mb-2 uppercase tracking-wide">Payment Instructions</h3>
-                    <p class="text-gray-800 text-sm mb-2 font-medium">Please pay via MoMo before submitting:</p>
-                    <div class="bg-white rounded-lg p-3 mb-2 flex items-center justify-between border border-red-100 shadow-sm">
-                        <span class="font-mono text-red-600 font-bold text-lg">*182*8*1*389763#</span>
-                        <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded font-bold">SnS RESTAURANT</span>
+                    
+                    <!-- Payment Instructions -->
+                    <div class="bg-red-950/50 border border-red-500/30 rounded-xl p-4 mt-4">
+                        <h3 class="text-red-400 font-bold text-sm mb-2 uppercase tracking-wide">Payment Instructions</h3>
+                        <p class="text-gray-300 text-sm mb-2">Please pay the Total Amount via MoMo before submitting:</p>
+                        <div class="bg-black/50 rounded-lg p-3 mb-2 flex flex-col sm:flex-row sm:items-center justify-between border border-red-500/20 gap-2">
+                            <span class="font-mono text-white font-bold text-lg">*182*8*1*389763#</span>
+                            <span class="text-xs bg-red-600/20 text-red-300 px-2 py-1 rounded font-bold border border-red-500/20 text-center">SnS RESTAURANT</span>
+                        </div>
+                        <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                            * You will be redirected to WhatsApp to send your order. 
+                            <strong class="text-red-400">Please attach the payment screenshot</strong> in the WhatsApp chat!
+                        </p>
                     </div>
-                    <p class="text-gray-700 text-xs mt-2">
-                        * You will be redirected to WhatsApp to send your order. 
-                        <strong class="text-red-600">Please attach the payment screenshot</strong> in the WhatsApp chat!
-                    </p>
-                </div>
-                
-                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl shadow-xl transition-colors mt-6 flex items-center justify-center gap-2" style="background-color: #ef4444;">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                    </svg>
-                    Send Order via WhatsApp
-                </button>
-            </form>
+                    
+                    <button type="submit" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-4 px-6 rounded-xl shadow-[0_0_15px_rgba(220,38,38,0.4)] transition-all mt-6 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                        </svg>
+                        Place Order via WhatsApp
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
 
     <script>
+        // Cart State
+        let cart = {};
+        let cartTotal = 0;
+        let cartCount = 0;
+
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].quantity += 1;
+            } else {
+                cart[name] = { price: price, quantity: 1 };
+            }
+            updateCartUI();
+            
+            // Animation feedback on the floating button
+            const badge = document.getElementById('cart-badge');
+            badge.classList.remove('animate-pop');
+            void badge.offsetWidth; // trigger reflow
+            badge.classList.add('animate-pop');
+        }
+
+        function changeQuantity(name, delta) {
+            if (cart[name]) {
+                cart[name].quantity += delta;
+                if (cart[name].quantity <= 0) {
+                    delete cart[name];
+                }
+                updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            cartTotal = 0;
+            cartCount = 0;
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+
+            for (let name in cart) {
+                let item = cart[name];
+                let itemTotal = item.price * item.quantity;
+                cartTotal += itemTotal;
+                cartCount += item.quantity;
+
+                // Build Cart Items HTML for Modal
+                cartItemsContainer.innerHTML += `
+                    <div class="flex justify-between items-center bg-black/40 p-3 rounded-xl border border-white/5">
+                        <span class="text-sm text-gray-200 font-medium truncate pr-2 w-1/2">${name}</span>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm text-red-300 font-bold">$${itemTotal.toFixed(2)}</span>
+                            <div class="flex items-center gap-2 bg-black/60 rounded-lg border border-white/10 px-2 py-1">
+                                <button type="button" onclick="changeQuantity('${name}', -1)" class="text-gray-400 hover:text-white px-1">-</button>
+                                <span class="text-xs text-white w-4 text-center font-bold">${item.quantity}</span>
+                                <button type="button" onclick="changeQuantity('${name}', 1)" class="text-gray-400 hover:text-white px-1">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Update Floating Button Visibility and Data
+            const floatBtn = document.getElementById('floating-cart-btn');
+            const floatTotal = document.getElementById('floating-cart-total');
+            const floatBadge = document.getElementById('cart-badge');
+            
+            if (cartCount > 0) {
+                // Show floating button
+                floatBtn.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+                floatBadge.innerText = cartCount;
+                floatTotal.innerText = `${cartCount} items • $${cartTotal.toFixed(2)}`;
+            } else {
+                // Hide floating button if empty
+                floatBtn.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+                // Auto close modal if we empty cart while it's open
+                if(!document.getElementById('delivery-modal').classList.contains('hidden')){
+                    closeDeliveryModal();
+                }
+            }
+
+            // Update Modal Layout
+            document.getElementById('modal-cart-total').innerText = `$${cartTotal.toFixed(2)}`;
+            const emptyCartMsg = document.getElementById('empty-cart-msg');
+            const checkoutContainer = document.getElementById('checkout-form-container');
+            
+            if (cartCount > 0) {
+                emptyCartMsg.classList.add('hidden');
+                checkoutContainer.classList.remove('hidden');
+            } else {
+                emptyCartMsg.classList.remove('hidden');
+                checkoutContainer.classList.add('hidden');
+            }
+        }
+
         function openDeliveryModal() {
             const modal = document.getElementById('delivery-modal');
             modal.classList.remove('hidden');
-            // Small delay to allow display to apply before changing opacity
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
             }, 10);
@@ -581,36 +520,44 @@
             modal.classList.add('opacity-0');
             setTimeout(() => {
                 modal.classList.add('hidden');
-            }, 300); // Wait for transition to finish
+            }, 300);
         }
 
         function submitDelivery(event) {
             event.preventDefault();
             
+            if (cartCount === 0) return;
+
             const names = document.getElementById('del-names').value;
             const phone = document.getElementById('del-phone').value;
             const backupPhone = document.getElementById('del-backup-phone').value || "None";
             const location = document.getElementById('del-location').value;
             
-            // Format WhatsApp Message
-            const message = `*SnS RESTAURANT - NEW DELIVERY ORDER* 🍔🍷\n\n` +
-                            `*Customer:* ${names}\n` +
-                            `*Phone:* ${phone}\n` +
-                            `*Backup Phone:* ${backupPhone}\n` +
-                            `*Delivery Location:* ${location}\n\n` +
+            // Build Receipt for WhatsApp
+            let orderReceipt = `*🛒 CART ITEMS:*\n`;
+            for(let name in cart) {
+                orderReceipt += `▪ ${cart[name].quantity}x ${name} - $${(cart[name].price * cart[name].quantity).toFixed(2)}\n`;
+            }
+            orderReceipt += `\n*🧾 TOTAL TO PAY: $${cartTotal.toFixed(2)}*\n\n`;
+
+            // Format Final WhatsApp Message
+            const message = `*SnS RESTAURANT - NEW ORDER* 🍔🍷\n\n` +
+                            orderReceipt +
+                            `*👤 Customer:* ${names}\n` +
+                            `*📞 Phone:* ${phone}\n` +
+                            `*📱 Backup Phone:* ${backupPhone}\n` +
+                            `*📍 Delivery Location:* ${location}\n\n` +
                             `_I have paid via MoMo (*182*8*1*389763#). I am attaching the screenshot of the payment in this chat._`;
                             
-            // WhatsApp URL encoding (+250786487234)
             const waUrl = `https://wa.me/250786487234?text=${encodeURIComponent(message)}`;
-            
-            // Redirect to WhatsApp
             window.open(waUrl, '_blank');
             
-            // Close the modal after submitting
             closeDeliveryModal();
             
-            // Reset the form
-            document.getElementById('delivery-form').reset();
+            // Optional: clear cart after successful redirect
+            // cart = {};
+            // updateCartUI();
+            // document.getElementById('delivery-form').reset();
         }
     </script>
 </body>
